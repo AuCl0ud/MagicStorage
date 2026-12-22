@@ -188,16 +188,22 @@ namespace MagicStorage.Components
 			if (Main.netMode == NetmodeID.MultiplayerClient && !receiving)
 				return new Item();
 
-			Item original = lookFor.Clone();
-
-			if (!WithdrawFromItemCollection(items, lookFor, out Item result, keepOneIfFavorite, !ignorePrefixesWhenWithdrawing))
+			if (!WithdrawFromItemCollection(items, lookFor, out Item result, keepOneIfFavorite, !ignorePrefixesWhenWithdrawing, onItemStackReduced: QueueWithdraw))
 				return result;
 
-			if (Main.netMode == NetmodeID.Server)
-				netOpQueue.Enqueue(new NetOperation(NetOperations.Withdraw, original, keepOneIfFavorite));
 			PostChangeContents();
 
 			return result;
+
+			// Clients always match prefixes, so they need the items that were actually taken rather than the requested item
+			void QueueWithdraw(int index, int stack) {
+				if (Main.netMode != NetmodeID.Server || stack <= 0)
+					return;
+
+				Item taken = items[index].Clone();
+				taken.stack = stack;
+				netOpQueue.Enqueue(new NetOperation(NetOperations.Withdraw, taken, keepOneIfFavorite));
+			}
 		}
 
 		internal static bool WithdrawFromItemCollection(List<Item> items, Item lookFor, out Item result, bool keepOneIfFavorite = false, bool checkPrefix = true, Action<int> onItemRemoved = null, Action<int, int> onItemStackReduced = null) {
