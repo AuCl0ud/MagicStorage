@@ -42,7 +42,7 @@ namespace MagicStorage.UI.States {
 		protected void AppendNoneObjectText() => AppendObjectText(Language.GetTextValue("LegacyInterface.23"));
 
 		protected void AppendObjectText(string objText) {
-			UIText text = new UIText(objText) { DynamicallyScaleDownToWidth = true };
+			UIText text = new UIText(objText) { Width = StyleDimension.Fill, TextOriginX = 0f, DynamicallyScaleDownToWidth = true };
 
 			reqObjTextLines.Add(text);
 			reqObjTextHolder.Append(text);
