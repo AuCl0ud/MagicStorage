@@ -26,10 +26,11 @@ namespace MagicStorage.UI.Shimmer {
 
 				_label = new UIText(string.Empty, 0.8f) {
 					VAlign = 0.5f,
+					TextOriginX = 0f,
 					DynamicallyScaleDownToWidth = true
 				};
 				_label.Left.Set(40, 0f);
-				_label.MaxWidth.Set(-40, 1f);
+				_label.Width.Set(-40, 1f);
 				_panel.Append(_label);
 			}
 
