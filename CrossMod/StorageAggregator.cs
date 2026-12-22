@@ -196,7 +196,7 @@ namespace MagicStorage.CrossMod {
 						tag["data"] = saveData;
 				} else {
 					tag["mod"] = "Terraria";
-					tag["id"] = item.netID;
+					tag["id"] = item.type;
 				}
 
 				if (PrefixLoader.GetPrefix(item.prefix) is ModPrefix prefix) {

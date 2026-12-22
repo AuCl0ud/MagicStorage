@@ -1,4 +1,4 @@
-﻿using Ionic.Zlib;
+﻿using System.IO.Compression;
 using MagicStorage.Common;
 using MagicStorage.Common.IO;
 using MagicStorage.Components;
@@ -336,7 +336,7 @@ namespace MagicStorage.UI.Selling {
 			}
 
 			byte[] uncompressedData = ms.ToArray();
-			byte[] compressedData = NetCompression.Compress(uncompressedData, CompressionLevel.BestCompression);
+			byte[] compressedData = NetCompression.Compress(uncompressedData, CompressionLevel.SmallestSize);
 
 			// Do not write to the actual writer if the compressed data is too large
 			if (compressedData.Length >= maximumCapacity)
@@ -353,7 +353,7 @@ namespace MagicStorage.UI.Selling {
 
 			int compressedLength = reader.Read7BitEncodedInt();
 			byte[] compressedData = reader.ReadBytes(compressedLength);
-			byte[] uncompressedData = NetCompression.Decompress(compressedData, CompressionLevel.BestCompression);
+			byte[] uncompressedData = NetCompression.Decompress(compressedData, CompressionLevel.SmallestSize);
 
 			using MemoryStream ms = new MemoryStream(uncompressedData);
 			using BinaryReader decompressedReader = new BinaryReader(ms);

@@ -45,7 +45,6 @@ namespace MagicStorage.Stations
 		private List<int> GetStandardTiles() {
 			return new ()
 			{
-				Type,
 				//Tier 1 (Standard)
 				TileID.WorkBenches,
 				TileID.Furnaces,
@@ -94,9 +93,9 @@ namespace MagicStorage.Stations
 
 		public override void SafeSetStaticDefaults()
 		{
-			TileID.Sets.CountsAsWaterSource[Type] = true;
-			TileID.Sets.CountsAsLavaSource[Type] = true;
-			TileID.Sets.CountsAsHoneySource[Type] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][Terraria.ID.LiquidID.Water] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][Terraria.ID.LiquidID.Lava] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][Terraria.ID.LiquidID.Honey] = true;
 		}
 
 		public override void GetTileDimensions(out int width, out int height)

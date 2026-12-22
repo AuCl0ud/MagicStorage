@@ -31,8 +31,8 @@ namespace MagicStorage.Items
 		public override void AddRecipes()
 		{
 			Recipe recipe = CreateRecipe();
-			recipe.AddRecipeGroup(RecipeGroupID.Wood, 10);
-			recipe.AddRecipeGroup(RecipeGroupID.IronBar, 2);
+			recipe.AddRecipeGroup(RecipeGroups.Wood, 10);
+			recipe.AddRecipeGroup(RecipeGroups.IronBar, 2);
 			recipe.AddTile(TileID.WorkBenches);
 			recipe.Register();
 		}

@@ -109,7 +109,7 @@ namespace MagicStorage.Components
 			{
 				modPlayer.CloseStorage();
 				SoundEngine.PlaySound(SoundID.MenuClose);
-				Recipe.FindRecipes();
+				Recipe.UpdateRecipeList();
 			}
 			else
 			{
@@ -123,12 +123,12 @@ namespace MagicStorage.Components
 				if (PlayerInput.GrappleAndInteractAreShared)
 					PlayerInput.Triggers.JustPressed.Grapple = false;
 				Main.playerInventory = true;
-				Main.recBigList = false;
+				Main.PipsUseGrid = false;
 				Main.CreativeMenu.CloseMenu();
 				if (TileEntity.ByPosition.TryGetValue(toOpen, out TileEntity te) && te is TEStorageComponent)
 					player.tileEntityAnchor.Set(te.ID, i, j);
 				SoundEngine.PlaySound(hadChestOpen || hadOtherOpen ? SoundID.MenuTick : SoundID.MenuOpen);
-				Recipe.FindRecipes();
+				Recipe.UpdateRecipeList();
 			}
 		}
 

@@ -50,10 +50,10 @@ namespace MagicStorage.Items
 		public override bool CanUseItem(Player player)
 			=> player.ownedProjectileCounts[Item.shoot] < 1;
 
-		public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI){
+		public override bool PreDrawInWorld(Terraria.WorldItem item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI){
 			Texture2D texture = TextureAssets.Projectile[ModContent.ProjectileType<BiomeGlobeThrown>()].Value;
 
-			spriteBatch.Draw(texture, Item.Center - Main.screenPosition, null, lightColor, rotation, texture.Size() / 2f, scale, SpriteEffects.None, 0);
+			spriteBatch.Draw(texture, item.Center - Main.screenPosition, null, lightColor, rotation, texture.Size() / 2f, scale, SpriteEffects.None, 0);
 
 			return false;
 		}
@@ -96,10 +96,10 @@ namespace MagicStorage.Items
 						{
 							SoundEngine.PlaySound(SoundID.Grab);
 							player.inventory[k].stack++;
-							sItem.SetDefaults();
+							sItem.TurnToAir();
 
 							if (player.selectedItem == 58)
-								Main.mouseItem.SetDefaults();
+								Main.mouseItem.TurnToAir();
 						}
 					}
 				}

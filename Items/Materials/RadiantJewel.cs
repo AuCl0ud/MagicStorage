@@ -29,9 +29,9 @@ namespace MagicStorage.Items
 
 		public override Color? GetAlpha(Color lightColor) => Color.White;
 
-		public override void PostUpdate()
+		public override void PostUpdate(Terraria.WorldItem item)
 		{
-			Lighting.AddLight(Item.position, 1f, 1f, 1f);
+			Lighting.AddLight(item.position, 1f, 1f, 1f);
 		}
 	}
 }

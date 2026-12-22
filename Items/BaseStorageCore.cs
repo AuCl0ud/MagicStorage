@@ -1,4 +1,4 @@
-﻿using Ionic.Zlib;
+﻿using System.IO.Compression;
 using MagicStorage.Common.IO;
 using MagicStorage.Common.Systems;
 using MagicStorage.Components;
@@ -131,7 +131,7 @@ namespace MagicStorage.Items {
 			//	}
 			}
 
-			byte[] data = NetCompression.Compress(ms.ToArray(), CompressionLevel.BestCompression);
+			byte[] data = NetCompression.Compress(ms.ToArray(), CompressionLevel.SmallestSize);
 
 			SetUnitData(data, unit.items.Count);
 		}
@@ -148,7 +148,7 @@ namespace MagicStorage.Items {
 			if (_unitData is not { Length: >0 })
 				return Array.Empty<Item>();
 
-			using MemoryStream ms = new(NetCompression.Decompress(_unitData, CompressionLevel.BestCompression));
+			using MemoryStream ms = new(NetCompression.Decompress(_unitData, CompressionLevel.SmallestSize));
 			using BinaryReader reader = new(ms);
 
 		//	using (FlagSwitch.ToggleTrue(ref ValueReader.LogReads)) {

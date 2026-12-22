@@ -1,4 +1,4 @@
-﻿using Ionic.Zlib;
+﻿using System.IO.Compression;
 using MagicStorage.Items.ErrorDisplay;
 using System;
 using System.Collections.Generic;
@@ -152,10 +152,9 @@ namespace MagicStorage.Common.IO {
 		/// <param name="level">The compression level</param>
 		/// <returns>The compressed byte array</returns>
 		public static byte[] Compress(byte[] data, CompressionLevel level) {
-			using MemoryStream decompressed = new(data);
-			using DeflateStream compression = new(decompressed, CompressionMode.Compress, level);
 			using MemoryStream compressed = new();
-			compression.CopyTo(compressed);
+			using (DeflateStream compression = new(compressed, level, leaveOpen: true))
+				compression.Write(data);
 			return compressed.ToArray();
 		}
 
@@ -167,7 +166,7 @@ namespace MagicStorage.Common.IO {
 		/// <returns>The decompressed byte array</returns>
 		public static byte[] Decompress(byte[] data, CompressionLevel level) {
 			using MemoryStream compressed = new(data);
-			using DeflateStream decompression = new(compressed, CompressionMode.Decompress, level);
+			using DeflateStream decompression = new(compressed, CompressionMode.Decompress);
 			using MemoryStream decompressed = new();
 			decompression.CopyTo(decompressed);
 			return decompressed.ToArray();

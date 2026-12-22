@@ -33,7 +33,7 @@ namespace MagicStorage.Common.Systems.RecurrentRecipes {
 		}
 
 		public bool CanUseRecipe(Recipe recipe) {
-			foreach (int tile in recipe.requiredTile) {
+			if (recipe.requiredTile is int tile && tile >= 0) {
 				if (!IsTileAvailable(tile))
 					return false;
 			}
@@ -62,7 +62,7 @@ namespace MagicStorage.Common.Systems.RecurrentRecipes {
 			bool usedRecipeGroup = false;
 			foreach (int groupID in recipe.acceptedGroups) {
 				RecipeGroup group = RecipeGroup.recipeGroups[groupID];
-				if (group.ContainsItem(item)) {
+				if (group.Contains(item)) {
 					foreach (int groupItem in group.ValidItems) {
 						if (TryGetIngredientQuantity(groupItem, out quantity)) {
 							stack += quantity;

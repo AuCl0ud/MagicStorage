@@ -24,7 +24,7 @@ namespace MagicStorage.Stations
 			TileObjectData.newTile.CoordinateHeights = new[] { 16, 16 };
 			TileObjectData.addTile(Type);
 
-			AdjTiles = new int[] { Type, TileID.DemonAltar };
+			AdjTiles = new int[] { TileID.DemonAltar };
 
 			AddMapEntry(Color.MediumPurple, CreateMapEntryName());
 		}

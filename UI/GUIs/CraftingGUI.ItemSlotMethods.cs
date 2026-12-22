@@ -29,15 +29,15 @@ namespace MagicStorage {
 				return new Item();
 
 			Item item = selectedRecipe.requiredItem[slot].Clone();
-			if (selectedRecipe.HasRecipeGroup(RecipeGroupID.Wood) && item.type == ItemID.Wood)
+			if (selectedRecipe.HasRecipeGroup(RecipeGroups.Wood) && item.type == ItemID.Wood)
 				item.SetNameOverride(Language.GetText("LegacyMisc.37").Value + " " + Lang.GetItemNameValue(ItemID.Wood));
-			if (selectedRecipe.HasRecipeGroup(RecipeGroupID.Sand) && item.type == ItemID.SandBlock)
+			if (selectedRecipe.HasRecipeGroup(RecipeGroups.Sand) && item.type == ItemID.SandBlock)
 				item.SetNameOverride(Language.GetText("LegacyMisc.37").Value + " " + Lang.GetItemNameValue(ItemID.SandBlock));
-			if (selectedRecipe.HasRecipeGroup(RecipeGroupID.IronBar) && item.type == ItemID.IronBar)
+			if (selectedRecipe.HasRecipeGroup(RecipeGroups.IronBar) && item.type == ItemID.IronBar)
 				item.SetNameOverride(Language.GetText("LegacyMisc.37").Value + " " + Lang.GetItemNameValue(ItemID.IronBar));
-			if (selectedRecipe.HasRecipeGroup(RecipeGroupID.Fragment) && item.type == ItemID.FragmentSolar)
+			if (selectedRecipe.HasRecipeGroup(RecipeGroups.Fragment) && item.type == ItemID.FragmentSolar)
 				item.SetNameOverride(Language.GetText("LegacyMisc.37").Value + " " + Language.GetText("LegacyMisc.51").Value);
-			if (selectedRecipe.HasRecipeGroup(RecipeGroupID.PressurePlate) && item.type == ItemID.GrayPressurePlate)
+			if (selectedRecipe.HasRecipeGroup(RecipeGroups.PressurePlate) && item.type == ItemID.GrayPressurePlate)
 				item.SetNameOverride(Language.GetText("LegacyMisc.37").Value + " " + Language.GetText("LegacyMisc.38").Value);
 			if (ProcessGroupsForText(selectedRecipe, item.type, out string nameOverride))
 				item.SetNameOverride(nameOverride);
@@ -77,7 +77,7 @@ namespace MagicStorage {
 		internal static bool ProcessGroupsForText(Recipe recipe, int type, out string theText)
 		{
 			foreach (int num in recipe.acceptedGroups)
-				if (RecipeGroup.recipeGroups[num].ContainsItem(type))
+				if (RecipeGroup.recipeGroups[num].Contains(type))
 				{
 					theText = RecipeGroup.recipeGroups[num].GetText();
 					return true;

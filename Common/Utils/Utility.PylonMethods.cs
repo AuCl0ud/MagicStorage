@@ -13,9 +13,6 @@ namespace MagicStorage {
 
 		private static void CheckNPCDanger(TeleportPylonInfo info, ref bool flag) {
 			flag &= !NPC.AnyDanger(quickBossNPCCheck: false, ignorePillarsAndMoonlordCountdown: true);
-			flag = PylonLoader.ValidTeleportCheck_PreAnyDanger(info) is bool value
-				? value
-				: info.ModPylon?.ValidTeleportCheck_AnyDanger(info) ?? flag;
 		}
 
 		private static void CheckLihzahrdPylon(TeleportPylonInfo info, ref bool flag) {
@@ -31,10 +28,10 @@ namespace MagicStorage {
 				SceneMetricsScanSettings settings = new SceneMetricsScanSettings {
 					VisualScanArea = null,
 					BiomeScanCenterPositionInWorld = info.PositionInTiles.ToWorldCoordinates(),
-					ScanOreFinderData = false
+					PerspectivePlayer = player
 				};
 
-				sceneMetrics.ScanAndExportToMain(settings);
+				sceneMetrics.Scan(settings);
 				flag = DoesPylonAcceptTeleportation(info, player);
 			} catch {
 				// Swallow any exceptions and assume that the pylon was invalid

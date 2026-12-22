@@ -57,83 +57,67 @@ namespace MagicStorage.Common.Systems {
 			string any = Language.GetTextValue("LegacyMisc.37");
 
 			int[] items = GetItems(ItemID.Chest, static item => item.createTile > -1 && TileID.Sets.BasicChest[item.createTile]);
-			RecipeGroup group = new(() => $"{any} Chest", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyChest", group);
+			RecipeGroup group = RecipeGroup.Register("MagicStorage:AnyChest", () => $"{any} Chest", items);
 			RegisterGroupClone(group, nameof(ItemID.Chest));
 
 			items = new int[] { ItemID.SnowBlock, ItemID.IceBlock, ItemID.PurpleIceBlock, ItemID.PinkIceBlock, ItemID.RedIceBlock };
-			group = new RecipeGroup(() => $"{any} {Language.GetTextValue("Mods.MagicStorage.SnowBiomeBlock")}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnySnowBiomeBlock", group);
+			group = RecipeGroup.Register("MagicStorage:AnySnowBiomeBlock", () => $"{any} {Language.GetTextValue("Mods.MagicStorage.SnowBiomeBlock")}", items);
 			RegisterGroupClone(group, nameof(ItemID.SnowBlock));
 
 			items = new[] { ItemID.Diamond, ModContent.ItemType<ShadowDiamond>() };
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.Diamond)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyDiamond", group);
+			group = RecipeGroup.Register("MagicStorage:AnyDiamond", () => $"{any} {Lang.GetItemNameValue(ItemID.Diamond)}", items);
 			RegisterGroupClone(group, nameof(ItemID.Diamond));
 
 			items = GetItems(ItemID.WorkBench, static item => item.createTile is TileID.WorkBenches);
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.WorkBench)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyWorkBench", group);
+			group = RecipeGroup.Register("MagicStorage:AnyWorkBench", () => $"{any} {Lang.GetItemNameValue(ItemID.WorkBench)}", items);
 			RegisterGroupClone(group, nameof(ItemID.WorkBench));
 
 			items = new int[] { ItemID.IronAnvil, ItemID.LeadAnvil };
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.IronAnvil)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyPreHmAnvil", group);
+			group = RecipeGroup.Register("MagicStorage:AnyPreHmAnvil", () => $"{any} {Lang.GetItemNameValue(ItemID.IronAnvil)}", items);
 			RegisterGroupClone(group, nameof(ItemID.IronAnvil));
 
 			items = new int[] { ItemID.Bottle, ItemID.PinkVase, ItemID.Mug, ItemID.DynastyCup, ItemID.WineGlass, ItemID.HoneyCup, ItemID.SteampunkCup };
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.Bottle)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyBottle", group);
+			group = RecipeGroup.Register("MagicStorage:AnyBottle", () => $"{any} {Lang.GetItemNameValue(ItemID.Bottle)}", items);
 			RegisterGroupClone(group, nameof(ItemID.Bottle));
 
 			items = GetItems(ItemID.MetalSink, static item => item.createTile is TileID.Sinks);
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.MetalSink)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnySink", group);
+			group = RecipeGroup.Register("MagicStorage:AnySink", () => $"{any} {Lang.GetItemNameValue(ItemID.MetalSink)}", items);
 			RegisterGroupClone(group, nameof(ItemID.MetalSink));
 
 			items = GetItems(ItemID.WoodenTable, static item => item.createTile is TileID.Tables or TileID.Tables2);
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.WoodenTable)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyTable", group);
+			group = RecipeGroup.Register("MagicStorage:AnyTable", () => $"{any} {Lang.GetItemNameValue(ItemID.WoodenTable)}", items);
 			RegisterGroupClone(group, nameof(ItemID.WoodenTable));
 
 			items = new int[] { ItemID.CookingPot, ItemID.Cauldron };
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.CookingPot)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyCookingPot", group);
+			group = RecipeGroup.Register("MagicStorage:AnyCookingPot", () => $"{any} {Lang.GetItemNameValue(ItemID.CookingPot)}", items);
 			RegisterGroupClone(group, nameof(ItemID.CookingPot));
 
 			items = new int[] { ItemID.MythrilAnvil, ItemID.OrichalcumAnvil };
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.MythrilAnvil)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyHmAnvil", group);
+			group = RecipeGroup.Register("MagicStorage:AnyHmAnvil", () => $"{any} {Lang.GetItemNameValue(ItemID.MythrilAnvil)}", items);
 			RegisterGroupClone(group, nameof(ItemID.MythrilAnvil));
 
 			items = new int[] { ItemID.AdamantiteForge, ItemID.TitaniumForge };
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.AdamantiteForge)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyHmFurnace", group);
+			group = RecipeGroup.Register("MagicStorage:AnyHmFurnace", () => $"{any} {Lang.GetItemNameValue(ItemID.AdamantiteForge)}", items);
 			RegisterGroupClone(group, nameof(ItemID.AdamantiteForge));
 
 			items = GetItems(ItemID.Bookcase, static item => item.createTile is TileID.Bookcases);
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.Bookcase)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyBookcase", group);
+			group = RecipeGroup.Register("MagicStorage:AnyBookcase", () => $"{any} {Lang.GetItemNameValue(ItemID.Bookcase)}", items);
 			RegisterGroupClone(group, nameof(ItemID.Bookcase));
 
 			items = GetItems(ItemID.Tombstone, static item => item.createTile is TileID.Tombstones);
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.Tombstone)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyTombstone", group);
+			group = RecipeGroup.Register("MagicStorage:AnyTombstone", () => $"{any} {Lang.GetItemNameValue(ItemID.Tombstone)}", items);
 			RegisterGroupClone(group, nameof(ItemID.Tombstone));
 
 			items = GetItems(ItemID.Campfire, static item => item.createTile is TileID.Campfire);
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.Campfire)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyCampfire", group);
+			group = RecipeGroup.Register("MagicStorage:AnyCampfire", () => $"{any} {Lang.GetItemNameValue(ItemID.Campfire)}", items);
 			RegisterGroupClone(group, nameof(ItemID.Campfire));
 
 			items = GetItems(ItemID.Toilet, static item => item.createTile is TileID.Toilets);
-			toiletRecipeGroup = group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.Toilet)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyToilet", group);
+			toiletRecipeGroup = group = RecipeGroup.Register("MagicStorage:AnyToilet", () => $"{any} {Lang.GetItemNameValue(ItemID.Toilet)}", items);
 			RegisterGroupClone(group, nameof(ItemID.Toilet));
 
 			items = GetItems(startID: ItemID.FishingBobber, endID: ItemID.FishingBobberGlowingRainbow);
-			fishingBobberRecipeGroup = group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.FishingBobber)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyFishingBobber", group);
+			fishingBobberRecipeGroup = group = RecipeGroup.Register("MagicStorage:AnyFishingBobber", () => $"{any} {Lang.GetItemNameValue(ItemID.FishingBobber)}", items);
 			RegisterGroupClone(group, nameof(ItemID.FishingBobber));
 
 			items = new[] { ModContent.ItemType<DemonAltar>(), ModContent.ItemType<CrimsonAltar>() };
@@ -152,40 +136,28 @@ namespace MagicStorage.Common.Systems {
 				items[^1] = LuiAFK.Find<ModItem>("CrimsonAltar").Type;
 			}
 
-			group = new RecipeGroup(() => $"{any} {Language.GetTextValue("MapObject.DemonAltar")}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyDemonAltar", group);
+			group = RecipeGroup.Register("MagicStorage:AnyDemonAltar", () => $"{any} {Language.GetTextValue("MapObject.DemonAltar")}", items);
 
 			items = new int[] { ItemID.SilverBar, ItemID.TungstenBar };
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.SilverBar)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnySilverBar", group);
+			group = RecipeGroup.Register("MagicStorage:AnySilverBar", () => $"{any} {Lang.GetItemNameValue(ItemID.SilverBar)}", items);
 			RegisterGroupClone(group, nameof(ItemID.SilverBar));
 
 			items = new int[] { ItemID.MythrilBar, ItemID.OrichalcumBar };
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.MythrilBar)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyMythrilBar", group);
+			group = RecipeGroup.Register("MagicStorage:AnyMythrilBar", () => $"{any} {Lang.GetItemNameValue(ItemID.MythrilBar)}", items);
 			RegisterGroupClone(group, nameof(ItemID.MythrilBar));
 
 			items = new int[] { ItemID.DemoniteBar, ItemID.CrimtaneBar };
-			group = new RecipeGroup(() => $"{any} {Lang.GetItemNameValue(ItemID.DemoniteBar)}", items);
-			RecipeGroup.RegisterGroup("MagicStorage:AnyDemoniteBar", group);
+			group = RecipeGroup.Register("MagicStorage:AnyDemoniteBar", () => $"{any} {Lang.GetItemNameValue(ItemID.DemoniteBar)}", items);
 			RegisterGroupClone(group, nameof(ItemID.DemoniteBar));
 
 			ModLoadingProgressHelper.SetLoadingSubProgressText("");
 		}
 
 		private static void RegisterGroupClone(RecipeGroup original, string groupName) {
-			// If the group already exists, union the sets and overwrite the reference
-			// Otherwise, make a new group that's a copy of the original group
-			if (RecipeGroup.recipeGroupIDs.TryGetValue(groupName, out int groupID)) {
-				RecipeGroup group = RecipeGroup.recipeGroups[groupID];
-				original.ValidItems.UnionWith(group.ValidItems);
-				group.ValidItems = original.ValidItems;
-			} else {
-				RecipeGroup group = new RecipeGroup(original.GetText, new int[1]);
-				group.ValidItems = original.ValidItems;
-				group.IconicItemId = original.IconicItemId;
-				RecipeGroup.RegisterGroup(groupName, group);
-			}
+			RecipeGroup group = RecipeGroup.Register(groupName, original.GetText, original.Items.ToArray());
+			foreach (int item in group.Items)
+				if (!original.Contains(item))
+					original.Add(item);
 		}
 	}
 }

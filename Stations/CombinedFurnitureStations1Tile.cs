@@ -12,7 +12,6 @@ namespace MagicStorage.Stations
 		//Bone Welder, Glass Kiln, Honey Dispenser, Ice Machine, Living Loom, Sky Mill, Solidifier
 		public override int[] GetAdjTiles()
 			=> new int[]{
-				Type,
 				TileID.BoneWelder,
 				TileID.GlassKiln,
 				TileID.HoneyDispenser,

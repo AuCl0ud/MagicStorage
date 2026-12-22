@@ -5,145 +5,40 @@ using MonoMod.Cil;
 using SerousCommonLib.API;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
-using ILPlayer = Terraria.IL_Player;
-using ILChest = Terraria.IL_Chest;
-using System;
 using Terraria.ModLoader;
 
 namespace MagicStorage.Edits {
 	internal class QuickStackILEdit : Edit {
 		public override void LoadEdits() {
-			ILPlayer.QuickStackAllChests += Player_QuickStackAllChests;
-			ILChest.ServerPlaceItem += Chest_ServerPlaceItem;
+			IL_QuickStacking.QuickStackToNearbyChests_Player_SourceInventory_bool += StackBeforeRestore;
 		}
 
 		public override void UnloadEdits() {
-			ILPlayer.QuickStackAllChests -= Player_QuickStackAllChests;
-			ILChest.ServerPlaceItem -= Chest_ServerPlaceItem;
+			IL_QuickStacking.QuickStackToNearbyChests_Player_SourceInventory_bool -= StackBeforeRestore;
 		}
 
-		private static void Player_QuickStackAllChests(ILContext il) {
-			ILHelper.CommonPatchingWrapper(il, MagicStorageMod.Instance, throwOnFail: false, PatchMethod);
+		private static void StackBeforeRestore(ILContext il) {
+			var cursor = new ILCursor(il);
+			cursor.GotoNext(i => i.MatchCall<QuickStacking>("RestoreToPlayer"));
+			cursor.Emit(OpCodes.Ldarg_0);
+			cursor.Emit(OpCodes.Ldarg_1);
+			cursor.EmitDelegate(TryStorageQuickStack);
 		}
 
-		private static readonly MethodInfo Player_useVoidBag = typeof(Player).GetMethod(nameof(Player.useVoidBag), BindingFlags.Public | BindingFlags.Instance);
-
-		private static bool PatchMethod(ILCursor c, ref string badReturnReason) {
-			// First, find the locations where "Player.useVoidBag()" returning false causes an early return
-			// These locations need to run the storage quick stacking logic
-			// Also, two "ret" instructions later is where the proper return after checking the void bag is handled
-			// The storage quick stacking logic should be run there as well
-
-			bool foundAny = false;
-			int searchCount = 0;
-			while (c.TryGotoNext(MoveType.After, i => i.MatchLdarg(0),
-				i => i.MatchCall(Player_useVoidBag),
-				i => i.MatchBrtrue(out _))) {
-				// NOTE: searchCount = 0 should refer to the netcode portion of the logic... avoid it and hook into the Chest quick stacking netcode instead further down in the file
-				foundAny = true;
-
-				// Emit the logic
-				if (searchCount > 0) {
-					c.Emit(OpCodes.Ldarg_0);
-					c.EmitDelegate(TryStorageQuickStack);
-				}
-
-				// Go to the second "ret" after the one for this if block, then emit the logic again
-				int retFound = 0;
-				while (c.TryGotoNext(MoveType.After, i => i.MatchRet()) && retFound < 1)
-					retFound++;
-
-				if (retFound != 1) {
-					badReturnReason = $"Mismatch for ret instructions detected.  Expected 1 match, found {retFound} instead";
-					return false;
-				}
-
-				// Move behind the second ret
-				if (searchCount > 0) {
-					c.Index--;
-
-					c.Emit(OpCodes.Ldarg_0);
-					c.EmitDelegate(TryStorageQuickStack);
-				}
-
-				searchCount++;
-			}
-
-			if (!foundAny) {
-				badReturnReason = "Could not find any calls to Player.useVoidBag()";
-				return false;
-			}
-
-			if (searchCount != 2) {
-				badReturnReason = "Could not find all target locations for edits";
-				return false;
-			}
-
-			return true;
-		}
-
-		private static void TryStorageQuickStack(Player player) {
-			// Guaranteed to run only in singleplayer due to the multiplayer logic being skipped
-			IEnumerable<TEStorageCenter> centers = player.GetNearbyCenters();
-
-			// No centers nearby?  Bail immediately since nothing would happen anyway
-			if (!centers.Any())
+		private static void TryStorageQuickStack(Player player, QuickStacking.SourceInventory inventory) {
+			var centers = player.GetNearbyCenters().ToArray();
+			if (centers.Length == 0)
 				return;
 
 			using var _ = SecuritySystem.CreateAccessContext(player.whoAmI);
-
-			for (int i = 10; i < 50; i++) {
-				Item item = player.inventory[i];
-
-				if (!item.IsAir && !item.favorited && !item.IsACoin) {
+			for (int i = 0; i < inventory.numItems; i++) {
+				Item item = inventory.items[i];
+				if (!inventory.transferBlocked[i] && !item.IsAir && !item.favorited && !item.IsACoin)
 					TryItemTransfer(player, item, centers);
-					player.inventory[i] = item;
-				}
 			}
-
-			if (player.useVoidBag()) {
-				for (int i = 0; i < 40; i++) {
-					Item item = player.bank4.item[i];
-
-					if (!item.IsAir && !item.favorited && !item.IsACoin) {
-						TryItemTransfer(player, item, centers);
-						player.bank4.item[i] = item;
-					}
-				}
-			}
-		}
-
-		private static readonly MethodInfo Chest_PutItemInNearbyChest = typeof(Chest).GetMethod(nameof(Chest.PutItemInNearbyChest), BindingFlags.Public | BindingFlags.Static);
-
-		private static void Chest_ServerPlaceItem(ILContext il) {
-			ILHelper.CommonPatchingWrapper(il, MagicStorageMod.Instance, throwOnFail: false, Patch_Chest_ServerPlaceItem);
-		}
-
-		private static bool Patch_Chest_ServerPlaceItem(ILCursor c, ref string badReturnReason) {
-			bool foundAny = false;
-			while (c.TryGotoNext(MoveType.After, i => i.MatchCall(Chest_PutItemInNearbyChest))) {
-				foundAny = true;
-				// Inject an item transfer call
-				c.Emit(OpCodes.Ldarg_0);
-				c.EmitDelegate(CheckStorageQuickStacking);
-			}
-
-			if (!foundAny) {
-				badReturnReason = "Could not find any references to Chest.PutItemInNearbyChest()";
-				return false;
-			}
-
-			return true;
-		}
-
-		private static Item CheckStorageQuickStacking(Item item, byte plr) {
-			Player player = Main.player[plr];
-			using var _ = SecuritySystem.CreateAccessContext(plr);
-			TryItemTransfer(player, item, player.GetNearbyCenters());
-			return item;
 		}
 
 		private static bool TryItemTransfer(Player player, Item item, IEnumerable<TEStorageCenter> centers) {

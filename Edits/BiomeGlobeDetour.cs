@@ -11,19 +11,19 @@ public class BiomeGlobeDetour : Edit
 {
 	public override void LoadEdits()
 	{
-		OnRecipe.FindRecipes += Recipe_FindRecipes;
+		OnRecipe.UpdateRecipeList += Recipe_UpdateRecipeList;
 	}
 
 	public override void UnloadEdits()
 	{
-		OnRecipe.FindRecipes -= Recipe_FindRecipes;
+		OnRecipe.UpdateRecipeList -= Recipe_UpdateRecipeList;
 	}
 
-	private static void Recipe_FindRecipes(OnRecipe.orig_FindRecipes orig, bool canDelayCheck)
+	private static void Recipe_UpdateRecipeList(OnRecipe.orig_UpdateRecipeList orig)
 	{
 		// For whatever reason, this hook can end up running during worldgen and the main menu
-		if (Main.gameMenu || WorldGen.gen) {
-			orig(canDelayCheck);
+		if (Main.gameMenu || WorldGen.isGeneratingOrLoadingWorld) {
+			orig();
 			return;
 		}
 
@@ -49,7 +49,7 @@ public class BiomeGlobeDetour : Edit
 			player.adjHoney = true;
 		}
 
-		orig(canDelayCheck);
+		orig();
 
 		player.ZoneGraveyard = oldGraveyard;
 		player.ZoneSnow = oldSnow;

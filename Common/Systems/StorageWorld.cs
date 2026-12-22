@@ -336,7 +336,7 @@ namespace MagicStorage.Common.Systems
 				moddedDiamonds.Add(reader.ReadInt32());
 		}
 
-		public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight) {
+		public override void ModifyWorldGenTasks(List<GenPass> tasks) {
 			if (!MagicStorageServerConfig.AllowAutomatonToMoveIn)
 				return;
 

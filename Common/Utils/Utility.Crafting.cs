@@ -45,13 +45,13 @@ namespace MagicStorage {
 						break;
 				}
 
-				TileLoader.AdjTiles(Main.LocalPlayer, item.createTile);
+				player.SetAdjTile(item.createTile);
 
-				if (TileID.Sets.CountsAsWaterSource[item.createTile])
+				if (TileID.Sets.CountsAsLiquidForCrafting[item.createTile][Terraria.ID.LiquidID.Water])
 					player.adjWater = true;
-				if (TileID.Sets.CountsAsLavaSource[item.createTile])
+				if (TileID.Sets.CountsAsLiquidForCrafting[item.createTile][Terraria.ID.LiquidID.Lava])
 					player.adjLava = true;
-				if (TileID.Sets.CountsAsHoneySource[item.createTile])
+				if (TileID.Sets.CountsAsLiquidForCrafting[item.createTile][Terraria.ID.LiquidID.Honey])
 					player.adjHoney = true;
 				if (player.adjTile[TileID.Tombstones])
 					hasGraveyard = true;

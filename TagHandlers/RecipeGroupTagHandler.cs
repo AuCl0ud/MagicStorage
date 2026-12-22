@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
 using System;
 using System.Collections.Concurrent;
+using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI;
@@ -56,8 +57,6 @@ namespace MagicStorage.TagHandlers {
 				size = new Vector2(32f) * scale * num;
 				return true;
 			}
-
-			public override float GetStringLength(DynamicSpriteFont font) => 32f * Scale * 0.65f;
 		}
 
 		public Mod Mod { get; private set; } = null;
@@ -79,9 +78,9 @@ namespace MagicStorage.TagHandlers {
 			//Copy of ItemTagHandler, but for recipe groups
 			Item item = new();
 
-			RecipeGroup group = null;
-			if (RecipeGroup.recipeGroupIDs.TryGetValue(text, out int id) && RecipeGroup.recipeGroups.TryGetValue(id, out group))
-				item.netDefaults(group.IconicItemId);
+			RecipeGroup group = RecipeGroup.recipeGroups.Values.FirstOrDefault(g => g.Key == text);
+			if (group != null)
+				item.SetDefaults(group.GetPlaceholderItemType());
 
 			if (item.type <= ItemID.None)
 				return new TextSnippet(text);

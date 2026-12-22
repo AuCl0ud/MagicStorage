@@ -14,7 +14,6 @@ namespace MagicStorage.Stations
 		//Hellforge, Alchemy Table, Cooking Pot, Tinkerer's Workshop, Dye Vat, Heavy Work Bench, Keg, Teapot
 		public override int[] GetAdjTiles()
 			=> new int[]{
-				Type,
 				//Tier 1
 				TileID.WorkBenches,
 				TileID.Furnaces,
@@ -38,7 +37,7 @@ namespace MagicStorage.Stations
 
 		public override void SafeSetStaticDefaults()
 		{
-			TileID.Sets.CountsAsWaterSource[Type] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][Terraria.ID.LiquidID.Water] = true;
 		}
 
 		public override void GetTileDimensions(out int width, out int height)

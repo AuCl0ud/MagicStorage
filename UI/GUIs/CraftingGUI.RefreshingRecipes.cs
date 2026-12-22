@@ -226,17 +226,17 @@ namespace MagicStorage {
 						graveyard = true;
 					}
 
-					TileLoader.AdjTiles(player, item.createTile);
+					player.SetAdjTile(item.createTile);
 
 					if (player.adjTile[TileID.WorkBenches] || player.adjTile[TileID.Tables] || player.adjTile[TileID.Tables2])
 						player.adjTile[TileID.Chairs] = true;
-					if (player.adjWater || TileID.Sets.CountsAsWaterSource[item.createTile])
+					if (player.adjWater || TileID.Sets.CountsAsLiquidForCrafting[item.createTile][Terraria.ID.LiquidID.Water])
 						adjWater = true;
-					if (player.adjLava || TileID.Sets.CountsAsLavaSource[item.createTile])
+					if (player.adjLava || TileID.Sets.CountsAsLiquidForCrafting[item.createTile][Terraria.ID.LiquidID.Lava])
 						adjLava = true;
-					if (player.adjHoney || TileID.Sets.CountsAsHoneySource[item.createTile])
+					if (player.adjHoney || TileID.Sets.CountsAsLiquidForCrafting[item.createTile][Terraria.ID.LiquidID.Honey])
 						adjHoney = true;
-					if (player.adjShimmer || TileID.Sets.CountsAsShimmerSource[item.createTile])
+					if (player.adjShimmer || TileID.Sets.CountsAsLiquidForCrafting[item.createTile][Terraria.ID.LiquidID.Shimmer])
 						adjShimmer = true;
 					if (player.alchemyTable || player.adjTile[TileID.AlchemyTable])
 						alchemyTable = true;

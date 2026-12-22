@@ -133,7 +133,7 @@ namespace MagicStorage
 			if (storageAccess.X >= 0 && storageAccess.Y >= 0 && (Player.chest != -1 || !Main.playerInventory || Player.sign > -1 || Player.talkNPC > -1))
 			{
 				CloseStorage();
-				Recipe.FindRecipes();
+				Recipe.UpdateRecipeList();
 			}
 			else if (storageAccess.X >= 0 && storageAccess.Y >= 0)
 			{
@@ -149,13 +149,13 @@ namespace MagicStorage
 				{
 					SoundEngine.PlaySound(SoundID.MenuClose);
 					CloseStorage();
-					Recipe.FindRecipes();
+					Recipe.UpdateRecipeList();
 				}
 				else if (modTile is not StorageAccess || (remoteAccess && remoteCrafting && modTile is not CraftingAccess) || (remoteAccess && !Items.PortableAccess.PlayerCanBeRemotelyConnectedToStorage(Player, storageAccess)))
 				{
 					SoundEngine.PlaySound(SoundID.MenuClose);
 					CloseStorage();
-					Recipe.FindRecipes();
+					Recipe.UpdateRecipeList();
 				}
 			}
 		}
@@ -282,7 +282,7 @@ namespace MagicStorage
 			if (item.IsAir)
 				return;
 
-			item = player.GetItem(Main.myPlayer, item, GetItemSettings.InventoryEntityToPlayerInventorySettings);
+			item = player.GetItem(item, GetItemSettings.QuickTransferFromSlot);
 			if (item.IsAir)
 				return;
 
@@ -300,7 +300,7 @@ namespace MagicStorage
 				return;
 			}
 
-			player.QuickSpawnItem(source, item, item.stack);
+			player.QuickSpawnItem(source, item);
 		}
 
 		public override bool ShiftClickSlot(Item[] inventory, int context, int slot)

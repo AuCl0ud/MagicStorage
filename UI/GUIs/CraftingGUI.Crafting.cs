@@ -49,7 +49,7 @@ namespace MagicStorage {
 				Args = null;
 			}
 
-			public static void Invoke(Recipe recipe, Item item) => Invoke(recipe, new HijackArgs(item.netID, item.stack));
+			public static void Invoke(Recipe recipe, Item item) => Invoke(recipe, new HijackArgs(item.type, item.stack));
 		}
 
 		/// <summary>
@@ -111,7 +111,7 @@ namespace MagicStorage {
 
 				using (SecuritySystem.CreateAccessContext()) {
 					foreach (Item item in HandleCraftWithdrawAndDeposit(heart, context.toWithdraw, context.results))
-						Main.LocalPlayer.QuickSpawnItem(new EntitySource_TileEntity(heart), item, item.stack);
+						Main.LocalPlayer.QuickSpawnItem(new EntitySource_TileEntity(heart), item);
 				}
 
 				MagicUI.SetRefresh();

@@ -12,7 +12,6 @@ namespace MagicStorage.Stations
 		//Work Bench, Furnace, Anvil, Bottle, Sawmill, Sink, Loom, Table
 		public override int[] GetAdjTiles()
 			=> new int[]{
-				Type,
 				TileID.WorkBenches,
 				TileID.Furnaces,
 				TileID.Anvils,
@@ -26,7 +25,7 @@ namespace MagicStorage.Stations
 
 		public override void SafeSetStaticDefaults()
 		{
-			TileID.Sets.CountsAsWaterSource[Type] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][Terraria.ID.LiquidID.Water] = true;
 		}
 
 		public override void GetTileDimensions(out int width, out int height)

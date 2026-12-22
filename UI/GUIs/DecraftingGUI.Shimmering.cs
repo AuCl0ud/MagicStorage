@@ -106,7 +106,7 @@ namespace MagicStorage {
 				using(FlagSwitch.ToggleTrue(ref TEStorageUnit.ignorePrefixesWhenWithdrawing))  // Stupid fugly hack
 				using(SecuritySystem.CreateAccessContext())
 					foreach (Item item in CraftingGUI.HandleCraftWithdrawAndDeposit(heart, toWithdraw, toDeposit))
-						Main.LocalPlayer.QuickSpawnItem(new EntitySource_TileEntity(heart), item, item.stack);
+						Main.LocalPlayer.QuickSpawnItem(new EntitySource_TileEntity(heart), item);
 
 				MagicUI.SetRefresh();
 			} else if (Main.netMode == NetmodeID.MultiplayerClient) {

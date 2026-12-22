@@ -18,11 +18,11 @@ namespace MagicStorage.Edits {
 		private static void AchievementsHelper_NotifyItemCraft(MonoMod.Cil.ILContext il) => ILHelper.CommonPatchingWrapper(il, MagicStorageMod.Instance, false, HijackEventArgs);
 
 		private static bool HijackEventArgs(ILCursor c, ref string badReturnReason) {
-			FieldInfo Item_netID = typeof(Item).GetField(nameof(Item.netID), BindingFlags.Public | BindingFlags.Instance);
+			FieldInfo Item_netID = typeof(Item).GetField(nameof(Item.type), BindingFlags.Public | BindingFlags.Instance);
 			FieldInfo Item_stack = typeof(Item).GetField(nameof(Item.stack), BindingFlags.Public | BindingFlags.Instance);
 
 			if (!c.TryGotoNext(MoveType.After, i => i.MatchLdfld(Item_netID))) {
-				badReturnReason = "Could not find access to Item.netID";
+				badReturnReason = "Could not find access to Item.type";
 				return false;
 			}
 

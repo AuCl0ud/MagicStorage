@@ -18,15 +18,16 @@ public class CatchExtraCraftsDetour : Edit
 		OnPlayer.QuickSpawnItem_IEntitySource_int_int -= OnPlayerQuickSpawnItem_IEntitySource_int_int;
 	}
 
-	private int OnPlayerQuickSpawnItem_IEntitySource_int_int(OnPlayer.orig_QuickSpawnItem_IEntitySource_int_int orig,
+	private void OnPlayerQuickSpawnItem_IEntitySource_int_int(OnPlayer.orig_QuickSpawnItem_IEntitySource_int_int orig,
 		Player self, IEntitySource source, int type, int stack)
 	{
-		if (!CraftingGUI.CatchDroppedItems)
-			return orig(self, source, type, stack);
+		if (!CraftingGUI.CatchDroppedItems) {
+			orig(self, source, type, stack);
+			return;
+		}
 
 		Item item = new(type, stack);
 		CraftingGUI.DroppedItems ??= new();
 		CraftingGUI.DroppedItems.Add(item);
-		return Main.maxItems; // return invalid value since this should never be used
 	}
 }

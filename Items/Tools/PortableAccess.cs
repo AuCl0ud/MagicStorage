@@ -168,7 +168,7 @@ namespace MagicStorage.Items
 			if (!canOpen)
 			{
 				modPlayer.CloseStorage();
-				Recipe.FindRecipes();
+				Recipe.UpdateRecipeList();
 				modPlayer.portableAccessRangePlayerToPylons = 0;
 				modPlayer.portableAccessRangePylonsToStorage = 0;
 			}
@@ -176,7 +176,7 @@ namespace MagicStorage.Items
 			{
 				modPlayer.CloseStorage();
 				SoundEngine.PlaySound(SoundID.MenuClose);
-				Recipe.FindRecipes();
+				Recipe.UpdateRecipeList();
 			}
 			else
 			{
@@ -189,12 +189,12 @@ namespace MagicStorage.Items
 				modPlayer.timeSinceOpen = 0;
 				modPlayer.wirelessLatency = StoragePlayer.MaxLatency;
 				Main.playerInventory = true;
-				Main.recBigList = false;
+				Main.PipsUseGrid = false;
 				Main.CreativeMenu.CloseMenu();
 				if (TileEntity.ByPosition.TryGetValue(toOpen, out TileEntity te) && te is TEStorageComponent)
 					player.tileEntityAnchor.Set(te.ID, toOpen.X, toOpen.Y);
 				SoundEngine.PlaySound(hadChestOpen || hadOtherOpen ? SoundID.MenuTick : SoundID.MenuOpen);
-				Recipe.FindRecipes();
+				Recipe.UpdateRecipeList();
 			}
 		}
 

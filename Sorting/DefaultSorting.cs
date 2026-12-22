@@ -168,7 +168,7 @@ namespace MagicStorage.Sorting
 
 		private static bool BuffPotion(Item item) => item.consumable && item.buffType > 0;
 
-		public static bool BossSpawn(Item item) => ItemID.Sets.SortingPriorityBossSpawns[item.type] >= 0;
+		public static bool BossSpawn(Item item) => ItemID.Sets.SortingPriorityMiscImportants[item.type] >= 0;
 
 		private static bool Painting(Item item) => ItemID.Sets.SortingPriorityPainting[item.type] >= 0 || item.paint > 0;
 
@@ -272,7 +272,7 @@ namespace MagicStorage.Sorting
 		}
 
 		private static int CompareBossSpawn(Item item1, Item item2) =>
-			ItemID.Sets.SortingPriorityBossSpawns[item2.type].CompareTo(ItemID.Sets.SortingPriorityBossSpawns[item1.type]);
+			ItemID.Sets.SortingPriorityMiscImportants[item2.type].CompareTo(ItemID.Sets.SortingPriorityMiscImportants[item1.type]);
 
 		private static int ComparePainting(Item item1, Item item2)
 		{

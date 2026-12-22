@@ -11,9 +11,9 @@ namespace MagicStorage.Edits {
 		public override void LoadEdits()
 		{
 			OnItemSlot.MouseHover_ItemArray_int_int += ItemSlot_MouseHover_ItemArray_int_int;
-			OnItemSlot.LeftClick_ItemArray_int_int += ItemSlot_LeftClick_ItemArray_int_int;
-			OnItemSlot.RightClick_ItemArray_int_int += ItemSlot_RightClick_ItemArray_int_int;
-			OnItemSlot.OverrideHover_ItemArray_int_int += ItemSlot_OverrideHover_ItemArray_int_int;
+			OnItemSlot.LeftClick += ItemSlot_LeftClick;
+			OnItemSlot.RightClick += ItemSlot_RightClick;
+			OnItemSlot.OverrideHover += ItemSlot_OverrideHover;
 			OnItemSlot.OverrideLeftClick += ItemSlot_OverrideLeftClick;
 		}
 
@@ -22,17 +22,17 @@ namespace MagicStorage.Edits {
 				orig(inv, context, slot);
 		}
 
-		private void ItemSlot_LeftClick_ItemArray_int_int(OnItemSlot.orig_LeftClick_ItemArray_int_int orig, Item[] inv, int context, int slot) {
+		private void ItemSlot_LeftClick(OnItemSlot.orig_LeftClick orig, Item[] inv, int context, int slot) {
 			if (!PreventActions())
 				orig(inv, context, slot);
 		}
 
-		private void ItemSlot_RightClick_ItemArray_int_int(OnItemSlot.orig_RightClick_ItemArray_int_int orig, Item[] inv, int context, int slot) {
+		private void ItemSlot_RightClick(OnItemSlot.orig_RightClick orig, Item[] inv, int context, int slot) {
 			if (!PreventActions())
 				orig(inv, context, slot);
 		}
 
-		private void ItemSlot_OverrideHover_ItemArray_int_int(OnItemSlot.orig_OverrideHover_ItemArray_int_int orig, Item[] inv, int context, int slot) {
+		private void ItemSlot_OverrideHover(OnItemSlot.orig_OverrideHover orig, Item[] inv, int context, int slot) {
 			if (!PreventActions())
 				orig(inv, context, slot);
 		}
@@ -42,7 +42,7 @@ namespace MagicStorage.Edits {
 		}
 
 		public static bool PreventActions() {
-			if (!Main.playerInventory || Main.ingameOptionsWindow || MagicUI.uiInterface?.CurrentState is null || !Main.hasFocus || MagicUI.blockItemSlotActionsDetour)
+			if (!Main.playerInventory || Main.ingameOptionsWindow || MagicUI.uiInterface?.CurrentState is null || !Main.instance.IsActive || MagicUI.blockItemSlotActionsDetour)
 				return false;
 
 			UIElement element = MagicUI.uiInterface.CurrentState.GetElementAt(new Vector2(Main.mouseX, Main.mouseY));
@@ -65,9 +65,9 @@ namespace MagicStorage.Edits {
 		public override void UnloadEdits()
 		{
 			OnItemSlot.MouseHover_ItemArray_int_int -= ItemSlot_MouseHover_ItemArray_int_int;
-			OnItemSlot.LeftClick_ItemArray_int_int -= ItemSlot_LeftClick_ItemArray_int_int;
-			OnItemSlot.RightClick_ItemArray_int_int -= ItemSlot_RightClick_ItemArray_int_int;
-			OnItemSlot.OverrideHover_ItemArray_int_int -= ItemSlot_OverrideHover_ItemArray_int_int;
+			OnItemSlot.LeftClick -= ItemSlot_LeftClick;
+			OnItemSlot.RightClick -= ItemSlot_RightClick;
+			OnItemSlot.OverrideHover -= ItemSlot_OverrideHover;
 			OnItemSlot.OverrideLeftClick -= ItemSlot_OverrideLeftClick;
 		}
 	}

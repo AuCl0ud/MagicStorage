@@ -595,7 +595,7 @@ cleanupContext:
 				//Still need to read the data
 				_ = reader.ReadPoint16();
 				// TODO does TileEntity need to be read?
-				//_ = TileEntity.Read(reader, true);
+				//_ = TileEntity.Read(reader, Main.curRelease, networkSend: true);
 
 				Report(true, MessageType.ClientSendDeactivate + " packet received by client " + Main.myPlayer);
 			}
@@ -621,7 +621,7 @@ cleanupContext:
 			if (Main.netMode == NetmodeID.Server)
 			{
 				Point16 position = new(reader.ReadInt16(), reader.ReadInt16());
-				TileEntity ent = TileEntity.Read(reader, true);
+				TileEntity ent = TileEntity.Read(reader, Main.curRelease, networkSend: true);
 				ent.Position = position;
 				TileEntity.ByID[ent.ID] = ent;
 				TileEntity.ByPosition[position] = ent;
@@ -640,7 +640,7 @@ cleanupContext:
 				//Still need to read the data
 				_ = reader.ReadPoint16();
 				// TODO does TileEntity need to be read?
-				//_ = TileEntity.Read(reader, true);
+				//_ = TileEntity.Read(reader, Main.curRelease, networkSend: true);
 
 				Report(true, MessageType.ClientSendTEUpdate + " packet received by client " + Main.myPlayer);
 			}
@@ -875,7 +875,7 @@ cleanupContext:
 				Item item  = ItemIO.Receive(reader, true, true);
 				var  heart = StoragePlayer.LocalPlayer.GetStorageHeart();
 
-				player.QuickSpawnItem(new EntitySource_TileEntity(heart), item, item.stack);
+				player.QuickSpawnItem(new EntitySource_TileEntity(heart), item);
 			}
 
 			Report(true, MessageType.CraftResult + " packet received by client " + Main.myPlayer);
@@ -909,7 +909,7 @@ cleanupContext:
 
 		public static void ClientReciveStorageSync(BinaryReader reader)
 		{
-			TileEntity.Read(reader, true);
+			TileEntity.Read(reader, Main.curRelease, networkSend: true);
 		}
 
 		public static void ClientRequestForceCraftingGUIRefresh() {

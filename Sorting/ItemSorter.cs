@@ -331,7 +331,6 @@ namespace MagicStorage.Sorting
 		private static IEnumerable<string> GetItemTooltipLines(Item item) {
 			Item hoverItem = item;
 			int yoyoLogo = -1;
-			int researchLine = -1;
 			int rare = hoverItem.rare;
 			float knockBack = hoverItem.knockBack;
 			float num = 1f;
@@ -350,15 +349,10 @@ namespace MagicStorage.Sorting
 			long num2 = 30;
 			int numLines = 1;
 			string[] array = new string[num2];
-			bool[] array2 = new bool[num2];
-			bool[] array3 = new bool[num2];
-			for (int i = 0; i < num2; i++) {
-				array2[i] = false;
-				array3[i] = false;
-			}
+			Microsoft.Xna.Framework.Color[] lineColors = new Microsoft.Xna.Framework.Color[num2];
 			string[] tooltipNames = new string[num2];
 
-			Main.MouseText_DrawItemTooltip_GetLinesInfo(item, ref yoyoLogo, ref researchLine, knockBack, ref numLines, array, array2, array3, tooltipNames, out _);
+			Main.MouseText_DrawItemTooltip_GetLinesInfo(item, ref yoyoLogo, knockBack, ref numLines, array, lineColors, tooltipNames, out int prefixIndex);
 
 			// Fix a bug where item knockback grows to infinity
 			hoverItem.knockBack = knockBack;
@@ -436,7 +430,7 @@ namespace MagicStorage.Sorting
 				}
 			}
 
-			List<TooltipLine> lines = ItemLoader.ModifyTooltips(item, ref numLines, tooltipNames, ref array, ref array2, ref array3, ref yoyoLogo, out _, 0);
+			List<TooltipLine> lines = ItemLoader.ModifyTooltips(item, ref numLines, tooltipNames, ref array, ref lineColors, ref yoyoLogo, prefixIndex);
 
 			return lines.Select(line => line.Text);
 		}

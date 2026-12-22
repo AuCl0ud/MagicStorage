@@ -66,7 +66,7 @@ namespace MagicStorage {
 			if (recipe is null)
 				return false;
 
-			if (recipe.requiredTile.Any(tile => !adjTiles[tile]))
+			if (recipe.requiredTile >= 0 && !adjTiles[recipe.requiredTile])
 				return false;
 
 			ThreadState threadState = currentlyThreading && MagicUI.activeThread.state is ThreadState state ? state : null;

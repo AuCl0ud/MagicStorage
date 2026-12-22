@@ -88,7 +88,7 @@ namespace MagicStorage
 			foreach (int num in recipe.acceptedGroups)
 			{
 				RecipeGroup recipeGroup = RecipeGroup.recipeGroups[num];
-				if (recipeGroup.ContainsItem(inventoryType) && recipeGroup.ContainsItem(requiredType))
+				if (recipeGroup.Contains(inventoryType) && recipeGroup.Contains(requiredType))
 					return true;
 			}
 

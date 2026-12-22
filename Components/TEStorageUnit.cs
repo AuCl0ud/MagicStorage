@@ -1,4 +1,4 @@
-using Ionic.Zlib;
+using System.IO.Compression;
 using MagicStorage.Common.IO;
 using MagicStorage.Common.Systems;
 using MagicStorage.CrossMod;
@@ -171,7 +171,7 @@ namespace MagicStorage.Components
 			{
 				Item item = toDeposit.Clone();
 				items.Add(item);
-				toDeposit.SetDefaults(0, true);
+				toDeposit.TurnToAir();
 				hasChange = true;
 				finished = true;
 			}
@@ -640,7 +640,7 @@ namespace MagicStorage.Components
 			bitWriter.Flush();
 			writer.Flush();
 
-			byte[] data = NetCompression.Compress(buffer.GetBuffer(), CompressionLevel.BestCompression);
+			byte[] data = NetCompression.Compress(buffer.GetBuffer(), CompressionLevel.SmallestSize);
 
 			/* Sends the buffer through the network */
 			trueWriter.Write((ushort)data.Length);
@@ -654,7 +654,7 @@ namespace MagicStorage.Components
 		{
 			/* Reads the buffer off the network */
 			ushort bufferLen = trueReader.ReadUInt16();
-			using MemoryStream decompressedStream = new MemoryStream(NetCompression.Decompress(trueReader.ReadBytes(bufferLen), CompressionLevel.BestCompression));
+			using MemoryStream decompressedStream = new MemoryStream(NetCompression.Decompress(trueReader.ReadBytes(bufferLen), CompressionLevel.SmallestSize));
 			using BinaryReader reader = new(decompressedStream);
 
 			base.NetReceive(reader);

@@ -42,7 +42,7 @@ public class MagicCache : ModSystem
 				// Check recipe groups
 				foreach (int id in recipe.acceptedGroups) {
 					RecipeGroup group = RecipeGroup.recipeGroups[id];
-					if (group.ContainsItem(itemType)) {
+					if (group.Contains(itemType)) {
 						yield return recipe;
 						break;
 					}
@@ -59,7 +59,7 @@ public class MagicCache : ModSystem
 		public LazyRecipeTile(int tileType) {
 			this.tileType = tileType;
 
-			lazy = new(() => EnabledRecipes.Where(r => r.requiredTile.Any(t => t == this.tileType)).ToArray(), isThreadSafe: false);
+			lazy = new(() => EnabledRecipes.Where(r => r.requiredTile == this.tileType).ToArray(), isThreadSafe: false);
 		}
 
 		public Recipe[] Value => lazy.Value;
@@ -202,7 +202,7 @@ public class MagicCache : ModSystem
 				list.Add(recipe);
 			}
 
-			foreach (var tile in recipe.requiredTile)
+			if (recipe.requiredTile is int tile && tile >= 0)
 			{
 				if (!hasTile.TryGetValue(tile, out var list))
 					hasTile[tile] = list = new();

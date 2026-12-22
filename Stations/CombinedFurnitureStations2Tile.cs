@@ -14,7 +14,6 @@ namespace MagicStorage.Stations
 		//Decay Chamber, Flesh Cloning Vault, Steampunk Boiler, Lihzahrd Furnace
 		public override int[] GetAdjTiles()
 			=> new int[]{
-				Type,
 				//Tier 1
 				TileID.BoneWelder,
 				TileID.GlassKiln,

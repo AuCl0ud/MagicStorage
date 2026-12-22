@@ -177,7 +177,28 @@ namespace MagicStorage.NPCs {
 			return chat;
 		}
 
-		public override void SetChatButtons(ref string button, ref string button2) {
+		public override void RegisterChatButtons(NPCInteractionList interactions) {
+			interactions.InsertBefore(new HelpButton(true), NPCInteractionDatabase.CloseButton);
+			interactions.InsertBefore(new HelpButton(false), NPCInteractionDatabase.CloseButton);
+		}
+
+		private sealed class HelpButton(bool first) : NPCInteraction {
+			public override string GetText() {
+				string previous = "", next = "";
+				if (TalkNPC?.ModNPC is Golem golem)
+					golem.SetChatButtons(ref previous, ref next);
+				return first ? previous : next;
+			}
+
+			public override bool Condition() => !string.IsNullOrEmpty(GetText());
+
+			public override void Interact() {
+				if (TalkNPC?.ModNPC is Golem golem)
+					golem.SelectHelp(first);
+			}
+		}
+
+		private void SetChatButtons(ref string button, ref string button2) {
 			// Ensure that the current option isn't an unavailable one
 			if (helpOption > 0)
 				SkipOverUnavailableTips(forwards: false, ref helpOption);
@@ -314,7 +335,7 @@ namespace MagicStorage.NPCs {
 
 		public int GetSelectedHelp() => helpOption > 0 && helpOption <= HelpOptionID.Count ? helpOptionsByIndex[helpOption - 1] : 0;
 
-		public override void OnChatButtonClicked(bool firstButton, ref string shopName) {
+		private void SelectHelp(bool firstButton) {
 			var player = Main.LocalPlayer.GetModPlayer<StoragePlayer>();
 
 			ref int savedTip = ref player.automatonHelpTip;
